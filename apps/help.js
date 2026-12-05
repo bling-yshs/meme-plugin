@@ -1,9 +1,6 @@
-import fs from 'node:fs/promises'
-
 import lodash from 'lodash'
-import MarkdownIt from 'markdown-it'
 
-import { Render, Version } from '#components'
+import { Render } from '#components'
 import { Help } from '#models'
 
 export class help extends plugin {
@@ -16,10 +13,6 @@ export class help extends plugin {
         {
           reg: /^#?(?:(清语)?表情|meme(?:-plugin)?)(?:命令|帮助|菜单|help|说明|功能|指令|使用说明)$/i,
           fnc: 'help'
-        },
-        {
-          reg: /^#?(?:(清语)?表情|meme(?:-plugin)?)(?:版本|版本信息|version|versioninfo)$/i,
-          fnc: 'versionInfo'
         }
       ]
     })
@@ -51,19 +44,6 @@ export class help extends plugin {
         helpCfg: Help.helpCfg.Cfg,
         helpGroup,
         ...themeData
-      }
-    )
-    await e.reply(img)
-    return true
-  }
-
-  async versionInfo (e) {
-    const md = new MarkdownIt({ html: true })
-    const makdown = md.render(await fs.readFile(`${Version.Plugin_Path}/CHANGELOG.md`, 'utf-8'))
-    const img = await Render.render(
-      'help/version-info',
-      {
-        Markdown: makdown
       }
     )
     await e.reply(img)
