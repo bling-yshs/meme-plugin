@@ -1,7 +1,6 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 
-import axios from 'axios'
 import chalk from 'chalk'
 
 import { Version  } from '#components'
@@ -12,11 +11,11 @@ let apps
 
 let responseData = '加载失败'
 try {
-  const response = await axios.get(
+  const response = await fetch(
     `https://api.wuliya.cn/api/count?name=${Version.Plugin_Name}&type=json`,
-    { timeout: 500 }
+    { signal: AbortSignal.timeout(500) }
   )
-  responseData = response.data.data
+  responseData = (await response.json()).data
 } catch (error) {
   logger.warn('⚠️ 访问统计数据失败，超时或网络错误')
 }

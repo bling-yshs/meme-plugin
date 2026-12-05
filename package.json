@@ -3,12 +3,6 @@
   "version": "1.17.0",
   "author": "ClarityJS",
   "type": "module",
-  "dependencies": {
-    "axios": "^1.8.4",
-    "axios-retry": "4.5.0",
-    "sequelize": "^6.37.7",
-    "sqlite3": "5.1.6"
-  },
   "imports": {
     "#components": "./components/index.js",
     "#models": "./models/index.js"

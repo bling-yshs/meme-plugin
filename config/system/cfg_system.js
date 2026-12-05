@@ -8,12 +8,6 @@ const cfgSchema = {
         type: 'string',
         def: ''
       },
-      retry: {
-        title: '重试次数',
-        desc: '重试次数, 默认为3次',
-        type: 'number',
-        def: 3
-      },
       timeout: {
         title: '超时时间',
         desc: '超时时间，单位为秒',
