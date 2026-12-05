@@ -28,7 +28,7 @@ presetRegExp = await createRegex(() => Utils.Tools.getAllKeyWords('preset'))
 export class meme extends plugin {
   constructor () {
     super({
-      name: '清语表情:表情包生成',
+      name: '闪闪表情:表情包生成',
       event: 'message',
       priority: -Infinity,
       rule: []

@@ -10,20 +10,20 @@ import { meme } from './meme.js'
 export class update extends plugin {
   constructor () {
     super({
-      name: '清语表情:更新',
+      name: '闪闪表情:更新',
       event: 'message',
       priority: -Infinity,
       rule: [
         {
-          reg: /^#?(清语表情|meme-plugin)(插件)?(强制)?更新$/i,
+          reg: /^#?(闪闪表情|meme-plugin)(插件)?(强制)?更新$/i,
           fnc: 'update'
         },
         {
-          reg: /^#?(清语表情|meme-plugin)更新日志$/i,
+          reg: /^#?(闪闪表情|meme-plugin)更新日志$/i,
           fnc: 'updateLog'
         },
         {
-          reg: /^#?(清语表情|meme(-plugin)?)(强制)?更新(表情包)?(资源|数据)?$/i,
+          reg: /^#?(闪闪表情|meme(-plugin)?)(强制)?更新(表情包)?(资源|数据)?$/i,
           fnc: 'updateRes'
         }
       ]
@@ -34,7 +34,7 @@ export class update extends plugin {
 
     if (Config.other.autoUpdateRes) {
       this.task.push({
-        name: '清语表情:表情包数据每日更新',
+        name: '闪闪表情:表情包数据每日更新',
         cron: Config.other.autoUpdateResCron,
         fnc: async () => {
           await this.updateRes(null, true)
@@ -44,7 +44,7 @@ export class update extends plugin {
 
     this.e = {
       isMaster: true,
-      logFnc: '[清语表情]自动更新]',
+      logFnc: '[闪闪表情]自动更新]',
       msg: `#更新${Version.Plugin_Name}`,
       reply: async (msg) => {
         const masters = Object.keys(Config.masterQQ)
@@ -65,7 +65,7 @@ export class update extends plugin {
 
     if (Config.other.autoUpdate) {
       this.task.push({
-        name: '清语表情:自动更新',
+        name: '闪闪表情:自动更新',
         cron: Config.other.autoUpdateCron,
         fnc: () => this.update(this.e)
       })

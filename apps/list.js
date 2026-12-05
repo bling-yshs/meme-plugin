@@ -4,12 +4,12 @@ import { Meme } from '#models'
 export class list extends plugin {
   constructor () {
     super({
-      name: '清语表情:列表',
+      name: '闪闪表情:列表',
       event: 'message',
       priority: -Infinity,
       rule: [
         {
-          reg: /^#?(?:(清语)?表情|meme(?:-plugin)?)列表$/i,
+          reg: /^#?(?:(闪闪)?表情|meme(?:-plugin)?)列表$/i,
           fnc: 'list'
         }
       ]
@@ -22,12 +22,12 @@ export class list extends plugin {
       const data = await Meme.buildMemeList()
 
       if (data.memeCount === 0) {
-        await e.reply(`[${Version.Plugin_AliasName}]没有找到表情列表, 请使用[#清语表情更新资源], 稍后再试`, true)
+        await e.reply(`[${Version.Plugin_AliasName}]没有找到表情列表, 请使用[#闪闪表情更新资源], 稍后再试`, true)
         return true
       }
 
       const msg = await Meme.renderMemeList(e, data, {
-        title: '清语表情列表',
+        title: '闪闪表情列表',
         summary: `共 ${data.memeCount} 个表情 · ${data.presetCount} 个预设`
       })
       await e.reply(msg)

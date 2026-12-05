@@ -11,16 +11,16 @@ const sysCfgReg = () => {
   )
 
   const sortedKeys = keys.sort((a, b) => b.length - a.length)
-  return new RegExp(`^#清语表情设置\\s*(?:(${groupNames.join('|')}))?\\s*(?:(${sortedKeys.join('|')}))?\\s*(.*)`)
+  return new RegExp(`^#闪闪表情设置\\s*(?:(${groupNames.join('|')}))?\\s*(?:(${sortedKeys.join('|')}))?\\s*(.*)`)
 }
 
 // 新增：为“用户表情黑名单”单独定义命令入口，避免对象型配置被通用设置流程误写成字符串。
-const userMemeBlackListReg = () => /^#清语表情设置\s*(?:(名单设置)\s*)?(用户表情黑名单)\s*(添加|删除|查看)\s*(.*)$/i
+const userMemeBlackListReg = () => /^#闪闪表情设置\s*(?:(名单设置)\s*)?(用户表情黑名单)\s*(添加|删除|查看)\s*(.*)$/i
 
 export class setting extends plugin {
   constructor () {
     super({
-      name: '清语表情:设置',
+      name: '闪闪表情:设置',
       event: 'message',
       priority: -Infinity,
       rule: [
@@ -90,7 +90,7 @@ export class setting extends plugin {
     // 新增：对象型配置只能走专用命令，防止被通用设置逻辑覆盖成字符串等非法结构。
     if (cfgSchemaItem.type === 'map') {
       await e.reply(
-        `[${Version.Plugin_AliasName}] 请使用 "#清语表情设置 名单设置 用户表情黑名单 添加|删除|查看 @用户 表情名"`,
+        `[${Version.Plugin_AliasName}] 请使用 "#闪闪表情设置 名单设置 用户表情黑名单 添加|删除|查看 @用户 表情名"`,
         true
       )
       return true

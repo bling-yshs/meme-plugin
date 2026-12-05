@@ -4,11 +4,11 @@ import { Meme } from '#models'
 export class search extends plugin {
   constructor () {
     super({
-      name: '清语表情:搜索',
+      name: '闪闪表情:搜索',
       event: 'message',
       priority: -Infinity,
       rule: [ {
-        reg: /^#?(?:(清语)?表情|meme(?:-plugin)?)搜索\s*(.+)\s*$/i,
+        reg: /^#?(?:(闪闪)?表情|meme(?:-plugin)?)搜索\s*(.+)\s*$/i,
         fnc: 'search'
       } ]
     })

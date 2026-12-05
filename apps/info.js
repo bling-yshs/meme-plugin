@@ -4,12 +4,12 @@ import { Utils } from '#models'
 export class info extends plugin {
   constructor () {
     super({
-      name: '清语表情:表情包详情',
+      name: '闪闪表情:表情包详情',
       event: 'message',
       priority: -Infinity,
       rule: [
         {
-          reg: /^#?(?:(清语)?表情|meme(?:-plugin)?)\s*详情\s*(.+?)$/i,
+          reg: /^#?(?:(闪闪)?表情|meme(?:-plugin)?)\s*详情\s*(.+?)$/i,
           fnc: 'info'
         }
       ]

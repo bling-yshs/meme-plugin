@@ -4,12 +4,12 @@ import { Meme, Utils } from '#models'
 export class random extends plugin {
   constructor () {
     super({
-      name: '清语表情:随机表情包',
+      name: '闪闪表情:随机表情包',
       event: 'message',
       priority: -Infinity,
       rule: [
         {
-          reg: /^#?(?:(清语)?表情|meme(?:-plugin)?)?随机(?:表情|meme)(包)?$/i,
+          reg: /^#?(?:(闪闪)?表情|meme(?:-plugin)?)?随机(?:表情|meme)(包)?$/i,
           fnc: 'random'
         }
       ]

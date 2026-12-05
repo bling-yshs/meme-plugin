@@ -4,12 +4,12 @@ import { Utils } from '#models'
 export class stats extends plugin {
   constructor () {
     super({
-      name: '清语表情:统计',
+      name: '闪闪表情:统计',
       event: 'message',
       priority: -Infinity,
       rule: [
         {
-          reg: /^#?(?:(清语)?表情|meme(?:-plugin)?)(调用)?统计$/i,
+          reg: /^#?(?:(闪闪)?表情|meme(?:-plugin)?)(调用)?统计$/i,
           fnc: 'stat'
         }
       ]

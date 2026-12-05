@@ -1,9 +1,9 @@
-# <h1 align="center">清语表情</h1>
+# <h1 align="center">闪闪表情</h1>
 
 <div align="center">
-<img src="https://api.wuliya.cn/api/count?name=meme-plugin&type=img&theme=gelbooru" alt="清语表情">
+<img src="https://api.wuliya.cn/api/count?name=meme-plugin&type=img&theme=gelbooru" alt="闪闪表情">
 
-<a href="https://github.com/ClarityJS/meme-plugin"><img src="https://img.shields.io/badge/Github-清语表情-black?style=flat-square&logo=github" alt="Github"></a><a href="https://gitee.com/Le-niao/Yunzai-Bot"><img src="https://img.shields.io/badge/云崽-v3.0.0-black?style=flat-square&logo=dependabot" alt="Yunzai"></a><a href="https://qm.qq.com/q/gBs8Ri3nIQ"><img src="https://img.shields.io/badge/group-272040396-blue" alt="Group"></a>
+<a href="https://github.com/ClarityJS/meme-plugin"><img src="https://img.shields.io/badge/Github-闪闪表情-black?style=flat-square&logo=github" alt="Github"></a><a href="https://gitee.com/Le-niao/Yunzai-Bot"><img src="https://img.shields.io/badge/云崽-v3.0.0-black?style=flat-square&logo=dependabot" alt="Yunzai"></a><a href="https://qm.qq.com/q/gBs8Ri3nIQ"><img src="https://img.shields.io/badge/group-272040396-blue" alt="Group"></a>
 
 <img alt="Star" src="https://badgen.net/github/stars/ClarityJS/meme-plugin"><img alt="Fork" src="https://badgen.net/github/forks/ClarityJS/meme-plugin"><img alt="Tag Version" src="https://badgen.net/github/tag/ClarityJS/meme-plugin"><img alt="Release" src="https://badgen.net/github/release/ClarityJS/meme-plugin/stable"><img alt="GitHub repo size" src="https://img.shields.io/github/repo-size/ClarityJS/meme-plugin">
 
@@ -11,7 +11,7 @@
 </div>
 
 ## 介绍 📝
-`清语表情` 是一个 `Yunzai-Bot` | `Karin` 的扩展插件，提供表情包合成等功能。
+`闪闪表情` 是一个 `Yunzai-Bot` | `Karin` 的扩展插件，提供表情包合成等功能。
 
 如有问题请提交 `issue` 或加入 Q 群: `272040396` 📬
 
