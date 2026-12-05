@@ -160,8 +160,11 @@ export async function buildMemeList (keyword = '') {
     const [ name, ...aliases ] = dedupeKeywords(keywords)
     if (!name) continue
 
-    const { min_texts = 0, min_images = 0, args_type = null } = parseJson(row.params) || {}
+    const params = parseJson(row.params) || {}
+    const { min_texts = 0, min_images = 0, args_type = null } = params
     const item = {
+      key: row.key,
+      params,
       name,
       aliasText: aliases.join('·'),
       double: min_images >= 2,

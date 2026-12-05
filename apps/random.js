@@ -1,6 +1,21 @@
 import { Config, Version } from '#components'
 import { Meme, Utils } from '#models'
 
+/** 生成失败时最多再换几个表情 */
+const MAX_ATTEMPTS = 3
+
+/**
+ * 不带任何输入也能生成：图片只靠发送者头像补 1 张，文字靠默认文字（或开启 userName 时的昵称）补齐
+ * @param {object} params - 表情参数
+ * @returns {boolean}
+ */
+function canMakeWithoutInput ({ min_images = 0, min_texts = 0, default_texts: defaultTexts }) {
+  if (min_images > 1) return false
+  if (min_texts === 0) return true
+  if (Array.isArray(defaultTexts) && defaultTexts.length > 0) return true
+  return Boolean(Config.meme.userName) && min_texts === 1
+}
+
 export class random extends plugin {
   constructor () {
     super({
@@ -19,65 +34,59 @@ export class random extends plugin {
   async random (e) {
     if (!Config.meme.enable) return false
     try {
-      const memeKeys = await Utils.Tools.getAllKeys() ?? null
-      if (!memeKeys || memeKeys.length === 0) {
+      // 复用列表数据：已排除全局禁用的表情，序号与 #表情列表 一致
+      const { sections } = await Meme.buildMemeList()
+      const candidates = sections
+        .flatMap(section => section.items)
+        .filter(item => canMakeWithoutInput(item.params))
+
+      if (candidates.length === 0) {
         throw new Error('未找到可用的表情包')
       }
 
-      for (let i = memeKeys.length - 1; i > 0; i--) {
+      for (let i = candidates.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1))
-        ;[ memeKeys[i], memeKeys[j] ] = [ memeKeys[j], memeKeys[i] ]
+        ;[ candidates[i], candidates[j] ] = [ candidates[j], candidates[i] ]
       }
 
-      for (const memeKey of memeKeys) {
-        const params = await Utils.Tools.getParams(memeKey) ?? null
-        if (!params) continue
+      let attempts = 0
+      let lastError
+      for (const item of candidates) {
+        const access = await Utils.Tools.checkMemeAccess(e.user_id, item.key)
+        if (!access.pass) continue
 
-        const { min_texts, max_texts, min_images, max_images, default_texts, args_type } = params
-        const defText = await Utils.Tools.getDeftext(memeKey) ?? null
-        if (!defText) continue
-        if (
-          (min_texts === 1 && max_texts === 1) ||
-          (min_images === 1 && max_images === 1) ||
-          (min_texts === 1 && min_images === 1 && max_texts === 1 && max_images === 1)
-        ) {
-          try {
-            let keyWords = await Utils.Tools.getKeyWords(memeKey) ?? null
-            keyWords = Array.isArray(keyWords) ? keyWords.map(word => `[${word}]`).join(' ') : '[无]'
+        attempts++
+        try {
+          const { min_texts, max_texts, min_images, max_images, default_texts, args_type } = item.params
+          const result = await Meme.make(
+            e,
+            item.key,
+            min_texts,
+            max_texts,
+            min_images,
+            max_images,
+            default_texts,
+            args_type ?? null,
+            ''
+          )
 
-            const result = await Meme.make(
-              e,
-              memeKey,
-              min_texts,
-              max_texts,
-              min_images,
-              max_images,
-              default_texts,
-              args_type,
-              ''
-            )
-
-            let replyMessage = [
-              '本次随机表情信息如下:\n',
-              `表情的名称: ${memeKey}\n`,
-              `表情的别名: ${keyWords}\n`,
-              segment.image(result)
-            ]
-            await e.reply(replyMessage)
-            return true
-          } catch (error) {
-            throw new Error(error.message)
-          }
+          const title = item.aliasText ? `${item.no}. ${item.name}（${item.aliasText}）` : `${item.no}. ${item.name}`
+          await e.reply([ `本次随机表情：${title}\n`, segment.image(result) ])
+          return true
+        } catch (error) {
+          lastError = error
+          logger.warn(`[${Version.Plugin_AliasName}] 随机表情 ${item.key} 生成失败，换下一个: ${error.message}`)
+          if (attempts >= MAX_ATTEMPTS) break
         }
       }
 
-      throw new Error('未找到有效的表情包')
-
+      throw lastError ?? new Error('未找到可用的表情包')
     } catch (error) {
       logger.error(error.message)
       if (Config.meme.errorReply) {
         await e.reply(`[${Version.Plugin_AliasName}] 生成随机表情失败, 错误信息: ${error.message}`)
       }
+      return true
     }
   }
 }
