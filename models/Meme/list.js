@@ -58,6 +58,7 @@ async function getDisabledKeys () {
 
 /**
  * 构建表情列表数据：按输入类型分区、区内按拼音排序，预设按所属表情分组
+ * 序号在完整列表上连续编排（表情在前、预设在后），搜索结果沿用同一套序号
  * @param {string} [keyword] - 搜索词，为空时返回全部
  * @returns {Promise<{sections: object[], presetGroups: object[], memeCount: number, presetCount: number}>}
  */
@@ -85,29 +86,27 @@ export async function buildMemeList (keyword = '') {
       aliasText: aliases.join('·'),
       double: min_images >= 2,
       arg: args_type !== null && args_type !== undefined,
-      disabled: disabledKeys.has(row.key)
+      disabled: disabledKeys.has(row.key),
+      keywords
     }
     memes.set(row.key, item)
-
-    if (!matches(keywords)) continue
 
     let sectionId = 'text'
     if (min_images >= 1) sectionId = min_texts >= 1 ? 'both' : 'image'
     sectionItems[sectionId].push(item)
   }
 
-  const sections = SECTIONS
-    .map(section => ({
-      ...section,
-      items: sectionItems[section.id].sort((a, b) => collator.compare(a.name, b.name))
-    }))
-    .filter(section => section.items.length > 0)
+  let no = 0
+  const allSections = SECTIONS.map(section => ({
+    ...section,
+    items: sectionItems[section.id]
+      .sort((a, b) => collator.compare(a.name, b.name))
+      .map(item => ({ ...item, no: ++no }))
+  }))
 
   const groups = new Map()
   for (const row of presetRows) {
     const name = String(parseJson(row.name))
-    if (!matches([ name ])) continue
-
     if (!groups.has(row.key)) {
       const parent = memes.get(row.key)
       groups.set(row.key, {
@@ -119,7 +118,17 @@ export async function buildMemeList (keyword = '') {
     groups.get(row.key).names.push(name)
   }
 
-  const presetGroups = [ ...groups.values() ].sort((a, b) => collator.compare(a.parent, b.parent))
+  const allPresetGroups = [ ...groups.values() ]
+    .sort((a, b) => collator.compare(a.parent, b.parent))
+    .map(group => ({ ...group, names: group.names.map(name => ({ name, no: ++no })) }))
+
+  const sections = allSections
+    .map(section => ({ ...section, items: section.items.filter(item => matches(item.keywords)) }))
+    .filter(section => section.items.length > 0)
+
+  const presetGroups = allPresetGroups
+    .map(group => ({ ...group, names: group.names.filter(preset => matches([ preset.name ])) }))
+    .filter(group => group.names.length > 0)
 
   return {
     sections,
