@@ -153,6 +153,9 @@ export async function buildMemeList (keyword = '') {
   const sectionItems = Object.fromEntries(SECTIONS.map(section => [ section.id, [] ]))
 
   for (const row of memeRows) {
+    // 全局禁用的表情发了也不会生成，直接不列出
+    if (disabledKeys.has(row.key)) continue
+
     const keywords = (parseJson(row.keyWords) || []).map(String)
     const [ name, ...aliases ] = dedupeKeywords(keywords)
     if (!name) continue
@@ -163,7 +166,6 @@ export async function buildMemeList (keyword = '') {
       aliasText: aliases.join('·'),
       double: min_images >= 2,
       arg: args_type !== null && args_type !== undefined,
-      disabled: disabledKeys.has(row.key),
       keywords
     }
     memes.set(row.key, item)
@@ -183,12 +185,13 @@ export async function buildMemeList (keyword = '') {
 
   const groups = new Map()
   for (const row of presetRows) {
+    if (disabledKeys.has(row.key)) continue
+
     const name = String(parseJson(row.name))
     if (!groups.has(row.key)) {
       const parent = memes.get(row.key)
       groups.set(row.key, {
         parent: parent?.name ?? row.key,
-        disabled: disabledKeys.has(row.key),
         names: []
       })
     }

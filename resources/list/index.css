@@ -148,18 +148,6 @@ body,
   background: #fff0d9;
 }
 
-.badge-disabled {
-  color: #777;
-  background: #e2e2e2;
-}
-
-.is-disabled .meme-name,
-.is-disabled .meme-aliases,
-.is-disabled .preset-name,
-.is-disabled .preset-parent {
-  color: #aaa;
-}
-
 .preset-list {
   list-style: none;
   padding: 0;
