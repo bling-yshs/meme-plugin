@@ -1,4 +1,4 @@
-import { Config, Render, Version } from '#components'
+import { Config, Version } from '#components'
 import { Meme } from '#models'
 
 export class search extends plugin {
@@ -33,12 +33,10 @@ export class search extends plugin {
         return true
       }
 
-      const img = await Render.render('list/index', {
-        viewport: Meme.listViewport,
-        title: `搜索：${keyword}（${total} 个）`,
-        ...data
+      const msg = await Meme.renderMemeList(e, data, {
+        title: `搜索：${keyword}（${total} 个）`
       })
-      await e.reply(img, true)
+      await e.reply(msg, true)
       return true
 
     } catch (error) {

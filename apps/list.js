@@ -1,4 +1,4 @@
-import { Config, Render, Version } from '#components'
+import { Config, Version } from '#components'
 import { Meme } from '#models'
 
 export class list extends plugin {
@@ -26,13 +26,11 @@ export class list extends plugin {
         return true
       }
 
-      const img = await Render.render('list/index', {
-        viewport: Meme.listViewport,
+      const msg = await Meme.renderMemeList(e, data, {
         title: '清语表情列表',
-        summary: `共 ${data.memeCount} 个表情 · ${data.presetCount} 个预设`,
-        ...data
+        summary: `共 ${data.memeCount} 个表情 · ${data.presetCount} 个预设`
       })
-      await e.reply(img)
+      await e.reply(msg)
       return true
     } catch (error) {
       logger.error('加载表情列表失败:', error)

@@ -20,7 +20,7 @@
 
   {{each sections section}}
   <section class="list-section">
-    <h2 class="section-title">{{section.title}}<span class="section-count">{{section.items.length}}</span></h2>
+    <h2 class="section-title">{{section.title}}{{if section.continued}}（续）{{/if}}<span class="section-count">{{section.total}}</span></h2>
     <ul class="meme-grid">
       {{each section.items item}}
       <li class="meme-item{{if item.disabled}} is-disabled{{/if}}"><span class="meme-no">{{item.no}}.</span><span class="meme-name">{{item.name}}</span>{{if item.aliasText}}<span class="meme-aliases">{{item.aliasText}}</span>{{/if}}{{if item.double}}<span class="badge badge-double">×2</span>{{/if}}{{if item.arg}}<span class="badge badge-arg">参</span>{{/if}}{{if item.disabled}}<span class="badge badge-disabled">已禁用</span>{{/if}}</li>
@@ -31,7 +31,7 @@
 
   {{if presetGroups.length > 0}}
   <section class="list-section">
-    <h2 class="section-title">预设<span class="section-count">{{presetCount}}</span></h2>
+    <h2 class="section-title">预设{{if presetContinued}}（续）{{/if}}<span class="section-count">{{presetCount}}</span></h2>
     <ul class="preset-list">
       {{each presetGroups group}}
       <li class="preset-group{{if group.disabled}} is-disabled{{/if}}">

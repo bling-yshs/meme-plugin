@@ -1,4 +1,6 @@
-import { Config } from '#components'
+import common from '../../../../lib/common/common.js'
+
+import { Config, Render } from '#components'
 import { db, Utils } from '#models'
 
 const collator = new Intl.Collator('zh-CN')
@@ -7,7 +9,13 @@ const collator = new Intl.Collator('zh-CN')
  * 列表图按手机宽度渲染，再用 3 倍像素密度保证清晰，在 QQ 里文字大小接近聊天文字
  * puppeteer 与 shotium 渲染器都读取 viewport.deviceScaleFactor
  */
-export const listViewport = { width: 390, height: 844, deviceScaleFactor: 3 }
+const listViewport = { width: 390, height: 844, deviceScaleFactor: 3 }
+
+/**
+ * 单张图最多容纳的条目数。整张列表（1170×32790、5.5MB）会被 QQ 拒收，
+ * 按约 180 条一张分开渲染，每张约 1170×8000
+ */
+const PAGE_SIZE = 180
 
 const SECTIONS = [
   { id: 'image', title: '只要图片' },
@@ -54,6 +62,75 @@ async function getDisabledKeys () {
     (Config.access.blackList || []).map(item => Utils.Tools.resolveMemeKey(String(item)))
   )
   return new Set(keys.filter(Boolean))
+}
+
+/**
+ * 把列表数据按条目数均分成多页，跨页的分区在后一页标「续」，预设以整组为单位不拆开
+ * @param {{sections: object[], presetGroups: object[], memeCount: number, presetCount: number}} data
+ * @returns {object[]} 每页的 { sections, presetGroups, presetContinued }
+ */
+function paginate ({ sections, presetGroups, memeCount, presetCount }) {
+  const total = memeCount + presetCount
+  const perPage = Math.ceil(total / Math.max(1, Math.ceil(total / PAGE_SIZE)))
+
+  const pages = []
+  let page
+  let size = 0
+  const newPage = () => {
+    page = { sections: [], presetGroups: [], presetContinued: false }
+    pages.push(page)
+    size = 0
+  }
+  newPage()
+
+  for (const section of sections) {
+    let rest = section.items
+    let continued = false
+    while (rest.length > 0) {
+      if (size >= perPage) newPage()
+      const items = rest.slice(0, perPage - size)
+      page.sections.push({ title: section.title, total: section.items.length, continued, items })
+      size += items.length
+      rest = rest.slice(items.length)
+      continued = true
+    }
+  }
+
+  let presetStarted = false
+  for (const group of presetGroups) {
+    if (size > 0 && size + group.names.length > perPage) newPage()
+    if (page.presetGroups.length === 0) page.presetContinued = presetStarted
+    page.presetGroups.push(group)
+    presetStarted = true
+    size += group.names.length
+  }
+
+  return pages
+}
+
+/**
+ * 分页渲染表情列表，多页时每页一个节点包成合并转发，只有一页时直接返回图片
+ * @param {object} e - 消息事件
+ * @param {object} data - buildMemeList 的返回值
+ * @param {{title: string, summary?: string}} options
+ * @returns {Promise<object>} 可直接交给 e.reply 的消息
+ */
+export async function renderMemeList (e, data, { title, summary }) {
+  const pages = paginate(data)
+  const images = []
+  // 同一模板会写到同一个临时文件，必须逐页串行渲染
+  for (const [ index, page ] of pages.entries()) {
+    const img = await Render.render('list/index', {
+      viewport: listViewport,
+      title: pages.length > 1 ? `${title} · ${index + 1}/${pages.length}` : title,
+      summary,
+      presetCount: data.presetCount,
+      ...page
+    })
+    if (!img) throw new Error(`第 ${index + 1} 页渲染失败`)
+    images.push(...img)
+  }
+  return images.length > 1 ? await common.makeForwardMsg(e, images) : images
 }
 
 /**
