@@ -5,42 +5,59 @@
 {{/block}}
 
 {{block 'main'}}
-<main class="meme-container">
-  <header class="meme-header">
-    <h1 class="meme-title">清语表情列表</h1>
-    <p class="meme-count">表情总数：{{total}}</p>
-  </header>
-  
-  <section class="meme-grid">
-    {{if memeList.length > 0}}
-      {{each memeList item index}}
-        {{if index % 50 === 0}}
-          {{if index !== 0}}</ul></section>{{/if}}
-          <section class="meme-column">
-            <ul class="meme-list">
-        {{/if}}
-        <li class="meme-item">
-          <span class="meme-name">
-            {{index + 1}}. {{item.name || '未知表情'}}
-          </span>
-          <div class="meme-icons">
-            {{if item.types && item.types.includes('text')}}
-              <img src="{{_res_path}}/list/imgs/icons/text.svg" alt="文字表情" class="icon" />
-            {{/if}}
-            {{if item.types && item.types.includes('image')}}
-              <img src="{{_res_path}}/list/imgs/icons/image.svg" alt="图片表情" class="icon" />
-            {{/if}}
-            {{if item.types && item.types.includes('arg')}}
-              <img src="{{_res_path}}/list/imgs/icons/arg.svg" alt="参数表情" class="icon" />
-            {{/if}}
-          </div>
-        </li>
-      {{/each}}
-      </ul>
-      </section>
-    {{else}}
-      <p class="meme-empty">暂无表情数据</p>
+<main class="meme-list">
+  <header class="list-header">
+    <h1 class="list-title">{{title}}</h1>
+    {{if summary}}
+    <p class="list-summary">{{summary}}</p>
     {{/if}}
+    <p class="list-legend">
+      <span class="legend-item"><span class="badge badge-double">×2</span>需要 2 张图</span>
+      <span class="legend-item"><span class="badge badge-arg">参</span>支持参数</span>
+      <span class="legend-item"><span class="badge badge-disabled">已禁用</span>全局禁用</span>
+    </p>
+  </header>
+
+  {{each sections section}}
+  <section class="list-section">
+    <h2 class="section-title">{{section.title}}<span class="section-count">{{section.items.length}}</span></h2>
+    <ul class="meme-grid">
+      {{each section.items item}}
+      <li class="meme-item{{if item.disabled}} is-disabled{{/if}}">
+        <div class="meme-main">
+          <span class="meme-name">{{item.name}}</span>
+          {{if item.double}}<span class="badge badge-double">×2</span>{{/if}}
+          {{if item.arg}}<span class="badge badge-arg">参</span>{{/if}}
+          {{if item.disabled}}<span class="badge badge-disabled">已禁用</span>{{/if}}
+        </div>
+        {{if item.aliasText}}
+        <div class="meme-aliases">{{item.aliasText}}</div>
+        {{/if}}
+      </li>
+      {{/each}}
+    </ul>
   </section>
+  {{/each}}
+
+  {{if presetGroups.length > 0}}
+  <section class="list-section">
+    <h2 class="section-title">预设<span class="section-count">{{presetCount}}</span></h2>
+    <ul class="preset-list">
+      {{each presetGroups group}}
+      <li class="preset-group{{if group.disabled}} is-disabled{{/if}}">
+        <div class="preset-parent">
+          <span class="meme-name">{{group.parent}}</span>
+          {{if group.disabled}}<span class="badge badge-disabled">已禁用</span>{{/if}}
+        </div>
+        <div class="preset-names">
+          {{each group.names name}}
+          <span class="preset-name">{{name}}</span>
+          {{/each}}
+        </div>
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+  {{/if}}
 </main>
 {{/block}}

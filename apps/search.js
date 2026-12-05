@@ -1,5 +1,5 @@
-import { Config, Version } from '#components'
-import { Utils } from '#models'
+import { Config, Render, Version } from '#components'
+import { Meme } from '#models'
 
 export class search extends plugin {
   constructor () {
@@ -25,28 +25,19 @@ export class search extends plugin {
         return true
       }
 
-      const allKeywords = await Utils.Tools.getAllKeyWords()
+      const data = await Meme.buildMemeList(keyword)
+      const total = data.memeCount + data.presetCount
 
-      if (!allKeywords || allKeywords.length === 0) {
-        await e.reply('表情数据未加载，请稍后重试', true)
-        return true
-      }
-
-      const lowerCaseKeyword = keyword.toLowerCase()
-      const results = allKeywords.filter(kw => kw.toLowerCase().includes(lowerCaseKeyword))
-
-      if (results.length === 0) {
+      if (total === 0) {
         await e.reply(`未找到与 "${keyword}" 相关的表情`, true)
         return true
       }
 
-      const uniqueResults = [ ...new Set(results) ].sort()
-
-      const replyMessage = uniqueResults
-        .map((kw, index) => `${index + 1}. ${kw}`)
-        .join('\n')
-
-      await e.reply(replyMessage, true)
+      const img = await Render.render('list/index', {
+        title: `搜索：${keyword}（${total} 个）`,
+        ...data
+      })
+      await e.reply(img, true)
       return true
 
     } catch (error) {

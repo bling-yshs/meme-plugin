@@ -3,6 +3,7 @@ import { Utils } from '#models'
 
 import { handle, handleArgs } from './args.js'
 import { handleImages } from './images.js'
+import { buildMemeList } from './list.js'
 import { preset } from './preset.js'
 import { handleTexts } from './texts.js'
 
@@ -122,4 +123,4 @@ async function make (
   }
 }
 
-export { handle, handleArgs, handleImages, handleTexts, make, preset }
+export { buildMemeList, handle, handleArgs, handleImages, handleTexts, make, preset }
