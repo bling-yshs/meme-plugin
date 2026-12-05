@@ -34,6 +34,7 @@ export class search extends plugin {
       }
 
       const img = await Render.render('list/index', {
+        viewport: Meme.listViewport,
         title: `搜索：${keyword}（${total} 个）`,
         ...data
       })

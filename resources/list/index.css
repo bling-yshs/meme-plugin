@@ -1,45 +1,54 @@
+/* 列表按手机宽度渲染，覆盖 common.css 里固定的 1440px */
+body,
 .container {
+  width: 390px;
+}
+
+.container {
+  padding: 12px 10px 8px;
   background-image: url('./imgs/bg.webp');
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
 }
 
-.meme-list {
-  padding: 16px 20px;
+.copyright {
+  font-size: 12px;
+  padding-left: 0;
 }
 
 .list-header,
 .list-section {
-  background: rgba(255, 255, 255, 0.92);
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
 .list-header {
   text-align: center;
-  padding: 18px 24px 14px;
-  margin-bottom: 16px;
+  padding: 12px 12px 10px;
+  margin-bottom: 10px;
 }
 
 .list-title {
-  font-size: 30px;
+  font-size: 22px;
   font-weight: 600;
   color: #333;
-  margin: 0 0 6px;
+  margin: 0 0 4px;
 }
 
 .list-summary {
-  font-size: 16px;
+  font-size: 14px;
   color: #666;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
 
 .list-legend {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 24px;
-  font-size: 14px;
+  gap: 4px 14px;
+  font-size: 12px;
   color: #666;
   margin: 0;
 }
@@ -47,78 +56,79 @@
 .legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .list-section {
-  padding: 14px 18px 18px;
-  margin-bottom: 16px;
+  padding: 10px 10px 12px;
+  margin-bottom: 10px;
 }
 
 .section-title {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 20px;
+  gap: 8px;
+  font-size: 17px;
   font-weight: 600;
   color: #333;
-  margin: 0 0 12px;
-  padding-bottom: 8px;
+  margin: 0 0 8px;
+  padding-bottom: 6px;
   border-bottom: 1px solid #e4e4e4;
 }
 
 .section-count {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   color: #666;
   background: #ececec;
-  border-radius: 10px;
-  padding: 1px 10px;
+  border-radius: 9px;
+  padding: 0 8px;
 }
 
+/* 标签按内容宽度排布，一行放满再换行 */
 .meme-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 6px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
 .meme-item {
-  padding: 6px 8px;
-  background: #f5f6f8;
+  max-width: 100%;
+  padding: 2px 7px;
+  line-height: 1.6;
+  background: #f1f2f4;
   border-radius: 4px;
-}
-
-.meme-main {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
+  word-break: break-all;
 }
 
 .meme-name {
-  font-size: 15px;
+  font-size: 16px;
   color: #222;
-  word-break: break-all;
 }
 
 .meme-aliases {
   font-size: 12px;
-  line-height: 1.4;
-  color: #888;
-  margin-top: 2px;
-  word-break: break-all;
+  color: #999;
+  margin-left: 4px;
 }
 
 .badge {
   display: inline-block;
   font-size: 11px;
-  line-height: 16px;
-  padding: 0 4px;
+  line-height: 15px;
+  padding: 0 3px;
+  margin-left: 4px;
   border-radius: 3px;
   white-space: nowrap;
+  vertical-align: 2px;
+}
+
+.legend-item .badge {
+  margin-left: 0;
+  vertical-align: 0;
 }
 
 .badge-double {
@@ -138,7 +148,8 @@
 
 .is-disabled .meme-name,
 .is-disabled .meme-aliases,
-.is-disabled .preset-name {
+.is-disabled .preset-name,
+.is-disabled .preset-parent {
   color: #aaa;
 }
 
@@ -151,27 +162,24 @@
   gap: 8px;
 }
 
-.preset-group {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 6px 8px;
-  background: #f5f6f8;
-  border-radius: 4px;
-}
-
 .preset-parent {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex: 0 0 140px;
+  font-size: 15px;
   font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
 }
 
 .preset-names {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
-  font-size: 14px;
-  color: #444;
+  gap: 5px;
+}
+
+.preset-name {
+  padding: 2px 7px;
+  line-height: 1.6;
+  font-size: 15px;
+  color: #222;
+  background: #f1f2f4;
+  border-radius: 4px;
 }

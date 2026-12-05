@@ -27,6 +27,7 @@ export class list extends plugin {
       }
 
       const img = await Render.render('list/index', {
+        viewport: Meme.listViewport,
         title: '清语表情列表',
         summary: `共 ${data.memeCount} 个表情 · ${data.presetCount} 个预设`,
         ...data

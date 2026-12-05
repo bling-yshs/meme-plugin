@@ -3,6 +3,12 @@ import { db, Utils } from '#models'
 
 const collator = new Intl.Collator('zh-CN')
 
+/**
+ * 列表图按手机宽度渲染，再用 3 倍像素密度保证清晰，在 QQ 里文字大小接近聊天文字
+ * puppeteer 与 shotium 渲染器都读取 viewport.deviceScaleFactor
+ */
+export const listViewport = { width: 390, height: 844, deviceScaleFactor: 3 }
+
 const SECTIONS = [
   { id: 'image', title: '只要图片' },
   { id: 'text', title: '只要文字' },
@@ -76,7 +82,7 @@ export async function buildMemeList (keyword = '') {
     const { min_texts = 0, min_images = 0, args_type = null } = parseJson(row.params) || {}
     const item = {
       name,
-      aliasText: aliases.join(' / '),
+      aliasText: aliases.join('·'),
       double: min_images >= 2,
       arg: args_type !== null && args_type !== undefined,
       disabled: disabledKeys.has(row.key)

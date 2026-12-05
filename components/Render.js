@@ -1,4 +1,4 @@
-import puppeteer from '../../../lib/puppeteer/puppeteer.js'
+import Renderer from '../../../lib/renderer/loader.js'
 import { Config } from './Config.js'
 import { Version } from './Version.js'
 
@@ -41,6 +41,10 @@ export const Render = {
       multiPageHeight: 12000,
       ...params
     }
-    return await puppeteer.screenshots(`${Version.Plugin_Name}/${savePath}`, data)
+    data.multiPage = true
+    // 模板都是静态 HTML，固定用 shotium；未加载时 getRenderer 会退回默认渲染器
+    const imgs = await Renderer.getRenderer('shotium').render(`${Version.Plugin_Name}/${savePath}`, data) || []
+    const ret = imgs.filter(Boolean).map(img => segment.image(img))
+    return ret.length > 0 ? ret : false
   }
 }
